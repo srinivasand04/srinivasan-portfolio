@@ -1,6 +1,6 @@
 # Deploy: Vercel + Namecheap HTTPS
 
-Static export of the .NET portfolio (generated from Pages/*.cshtml).
+Static one-page portfolio (generated from site-src/, see the end of this file).
 Root Directory on Vercel = portfolio-static
 
 1. Push whole repo to GitHub (existing repo srinivasan-portfolio is fine)
@@ -15,5 +15,9 @@ Root Directory on Vercel = portfolio-static
    CNAME www  cname.vercel-dns.com
 6. HTTPS automatic (Let's Encrypt). Verify: https://srinivasand.com
 
-To regenerate after editing .cshtml files: ask Claude to rebuild, or edit
-the HTML in this folder directly.
+The site is one page, index.html, generated from site-src/ (repo root):
+- Edit text, projects, experience or CV links in site-src/content.mjs
+  (t('English', 'Français') holds both languages).
+- Run:  node site-src/build.mjs   (Node 18+, no packages needed)
+- Styles: css/main.css · Behaviour: js/main.js
+- Old URLs /about, /experience, /projects redirect to sections (vercel.json).
