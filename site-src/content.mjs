@@ -6,10 +6,10 @@ export const t = (en, fr) => ({ en, fr: fr ?? en });
 export const site = {
   url: 'https://srinivasand.com',
   name: 'Srinivasan Dhakshanamoorthy',
-  title: t('Srinivasan Dhakshanamoorthy — Senior .NET Engineer building AI systems',
-           'Srinivasan Dhakshanamoorthy — Ingénieur .NET senior qui construit des systèmes d’IA'),
-  description: t('Senior .NET engineer (8+ years at Bank of America, Cognizant, LTI Mindtree) building LLM, agentic and ML systems. M.Sc. Data Engineering & AI, ESILV Paris. Open to CDI, internship and freelance in Paris and remote.',
-                 'Ingénieur .NET senior (8+ ans chez Bank of America, Cognizant, LTI Mindtree) qui construit des systèmes LLM, agents IA et ML. Master Data Engineering & IA, ESILV Paris. Ouvert au CDI, stage et freelance à Paris et à distance.'),
+  title: t('Srinivasan Dhakshanamoorthy — Senior .NET Engineer building AI and computer vision systems',
+           'Srinivasan Dhakshanamoorthy — Ingénieur .NET senior, systèmes d’IA et de vision par ordinateur'),
+  description: t('Senior .NET engineer (8+ years at Bank of America, Cognizant, LTI Mindtree) building computer vision, LLM, agentic and ML systems. M.Sc. Data Engineering & AI, ESILV Paris. Open to CDI, internship and freelance in Paris and remote.',
+                 'Ingénieur .NET senior (8+ ans chez Bank of America, Cognizant, LTI Mindtree) qui construit des systèmes de vision par ordinateur, LLM, agents IA et ML. Master Data Engineering & IA, ESILV Paris. Ouvert au CDI, stage et freelance à Paris et à distance.'),
   email: 'Srinivasand.fr@gmail.com',
   emailAlt: 'Srinivasand04@gmail.com',
   phone: '+33 7 59 84 11 29',
@@ -24,7 +24,7 @@ export const openTo = [
 ];
 
 export const nav = [
-  ['home', t('Home', 'Accueil')], ['projects', t('Projects', 'Projets')],
+  ['home', t('Home', 'Accueil')], ['vision', t('Vision', 'Vision')], ['projects', t('Projects', 'Projets')],
   ['professional', t('Professional', 'Entreprise')], ['experience', t('Experience', 'Parcours')],
   ['services', t('Services', 'Services')], ['contact', t('Contact', 'Contact')],
 ];
@@ -36,14 +36,15 @@ export const cvs = [
 ];
 
 export const hero = {
-  kicker: t('Senior .NET engineer · AI engineer · Paris', 'Ingénieur .NET senior · ingénieur IA · Paris'),
-  h1: t('Senior .NET Engineer building AI systems', 'Ingénieur .NET senior qui construit des systèmes d’IA'),
-  lead: t('Eight years of enterprise backend, now extended into LLM, agentic and ML systems.',
-          'Huit ans de backend en entreprise, désormais étendus aux systèmes LLM, agents IA et ML.'),
+  kicker: t('Senior .NET engineer · AI & computer vision · Paris', 'Ingénieur .NET senior · IA & vision par ordinateur · Paris'),
+  h1: t('Senior .NET Engineer building AI & computer vision systems', 'Ingénieur .NET senior · systèmes d’IA et de vision par ordinateur'),
+  lead: t('Eight years of enterprise backend. Now building computer vision tools (detection, tracking and video understanding) alongside LLM, agentic and ML systems.',
+          'Huit ans de backend en entreprise. Je construis aujourd’hui des outils de vision par ordinateur (détection, suivi, compréhension vidéo) ainsi que des systèmes LLM, agents IA et ML.'),
   facts: [
     [t('Status', 'Statut'), t('Available now', 'Disponible maintenant'), true],
+    [t('Now', 'Actuellement'), t('Computer vision research · DVRC Paris', 'Recherche en vision par ordinateur · DVRC Paris')],
     [t('Location', 'Localisation'), t('Paris / Remote', 'Paris / à distance')],
-    [t('Roles', 'Postes'), t('.NET backend · AI backend · AI engineer', 'Backend .NET · backend IA · ingénieur IA')],
+    [t('Roles', 'Postes'), t('.NET backend · AI / computer vision engineer', 'Backend .NET · ingénieur IA / vision')],
     [t('Modes', 'Contrats'), t('CDI · stage · freelance', 'CDI · stage · freelance')],
     [t('Languages', 'Langues'), t('English C1 · French A2 · Tamil native', 'Anglais C1 · français A2 · tamoul natif')],
   ],
@@ -58,7 +59,7 @@ export const stats = [
 ];
 
 export const skills = ['C#', 'ASP.NET Core', 'SQL Server', 'Azure DevOps', 'Python', 'FastAPI', 'PostgreSQL',
-  'Claude API', 'LangGraph', 'MCP', 'RAG', 'PyTorch', 'PyTorch Geometric', 'MLflow', 'Docker'];
+  'OpenCV', 'RF-DETR', 'YOLO', 'Claude API', 'LangGraph', 'MCP', 'RAG', 'PyTorch', 'PyTorch Geometric', 'MLflow', 'Docker'];
 
 export const orgs = ['Bank of America', 'Cognizant', 'LTI Mindtree', 'ESILV Paris', 'DVRC'];
 
@@ -200,6 +201,43 @@ export const projects = [
   },
 ];
 
+// Computer vision: shown right after the hero.
+export const vision = {
+  lead: t('What I am building now: tools that turn images and video into data a person can act on, with honest numbers on held-out clips.',
+          'Ce que je construis aujourd’hui : des outils qui transforment images et vidéos en données exploitables, avec des résultats honnêtes sur des clips de test.'),
+  feature: {
+    id: 'vision', cat: 'vision', status: S.progress, tags: [t('Computer vision', 'Vision par ordinateur'), t('Research', 'Recherche')],
+    title: t('Football video → tactics board', 'Vidéo de football → tableau tactique'),
+    sub: t('DVRC AI research internship · Jun–Dec 2026', 'Stage de recherche IA au DVRC · juin–déc. 2026'),
+    note: t('Supervised by Prof. Ahmed Azough', 'Encadré par le Prof. Ahmed Azough'),
+    problem: t('TV footage shows only part of the pitch, but tactics models need the position of all 22 players and the ball.',
+               'Les images TV ne montrent qu’une partie du terrain, alors que les modèles tactiques ont besoin de la position des 22 joueurs et du ballon.'),
+    approach: t('RF-DETR (fine-tuned on SoccerNet) detects players and the ball in every frame, YOLO + ByteTrack tracking keeps identities, positions are mapped to a 105 × 68 m board, and a learned model places players who are off camera. Tested on 49 SoccerNet broadcast clips.',
+                'RF-DETR (affiné sur SoccerNet) détecte joueurs et ballon à chaque image, le suivi YOLO + ByteTrack conserve les identités, les positions sont projetées sur un terrain de 105 × 68 m, et un modèle appris place les joueurs hors champ. Testé sur 49 clips TV SoccerNet.'),
+    stack: ['PyTorch', 'RF-DETR', 'YOLO', 'ByteTrack', 'OpenCV', 'Hugging Face', 'Three.js'],
+    outcome: [
+      [t('Player coverage', 'Couverture des joueurs'), '0.85–0.92 → 0.93–0.95'],
+      [t('Ball tracked', 'Ballon suivi'), t('34–78% of frames', '34–78 % des images')],
+      [t('Players on the board', 'Joueurs sur le tableau'), '3–12 → 16–20'],
+      [t('Off-camera player error (median)', 'Erreur joueurs hors champ (médiane)'), '9.1 m → 3.3 m'],
+    ],
+    links: [[t('Showcase', 'Présentation'), GH + 'tactical-ai-football-showcase'],
+            [t('Demo videos', 'Vidéos de démo'), GH + 'tactical-ai-football-showcase#demo-videos-in-order']],
+  },
+  cards: [
+    { title: 'ClipSense', tag: t('Video understanding', 'Compréhension vidéo'),
+      text: t('Splits each video into scenes and frames, embeds frames with SigLIP, and finds the moment a question is about. Answers cite the frame and jump the player to it.',
+              'Découpe chaque vidéo en scènes et images, encode les images avec SigLIP et retrouve le moment visé par une question. Les réponses citent l’image et y positionnent le lecteur.'),
+      stack: ['SigLIP', 'FFmpeg', 'PyAV', 'Qdrant'], result: t('80 tests · 1.7 s evidence-only answer', '80 tests · réponse sur preuves en 1,7 s'),
+      link: ['#p-clipsense', t('See project', 'Voir le projet')] },
+    { title: t('Brain tumour detection (MRI)', 'Détection de tumeurs cérébrales (IRM)'), tag: t('Medical imaging', 'Imagerie médicale'),
+      text: t('Compared a CNN built from scratch with ResNet50 and EfficientNetB0 transfer learning on Kaggle brain MRI scans, and reported the class-imbalance limits openly.',
+              'Comparaison d’un CNN conçu de zéro avec ResNet50 et EfficientNetB0 (transfer learning) sur des IRM cérébrales Kaggle, avec les limites liées au déséquilibre des classes.'),
+      stack: ['TensorFlow / Keras', 'OpenCV', 'ResNet50', 'EfficientNet'], result: t('100% tumour recall', 'Rappel tumeur 100 %'),
+      link: [GH + 'ComputerVision', 'GitHub'] },
+  ],
+};
+
 export const moreWork = {
   ml: [
     [t('SQL → NoSQL migration with GNNs (M.Sc. thesis)', 'Migration SQL → NoSQL par GNN (mémoire de Master)'), 'GCN / GAT · XGBoost · MLflow', t('GAT 98.0% val. accuracy · cost R² 0.973 on 4 clouds', 'GAT 98,0 % en validation · coût R² 0,973 sur 4 clouds'), GH + 'sql-to-nosql-migration-framework'],
@@ -207,7 +245,6 @@ export const moreWork = {
     [t('Employee attrition MLOps', 'MLOps attrition des employés'), 'scikit-learn · MLflow · FastAPI · Docker', t('~89% accuracy · ≥70% test coverage', '~89 % de précision · ≥70 % de couverture'), GH + 'employee-attrition-MLOPS'],
     [t('Yelp review sentiment', 'Sentiment des avis Yelp'), t('Fine-tuned RoBERTa', 'RoBERTa affiné'), t('5 classes · weighted F1 ~0.62', '5 classes · F1 pondéré ~0,62'), GH + 'NLP_Project'],
     [t('Stock prediction: ML vs LSTM', 'Prédiction boursière : ML vs LSTM'), 'scikit-learn · LSTM · SHAP', t('Honest finding: direction ≈ 50%', 'Constat honnête : direction ≈ 50 %'), GH + 'Stock-Market-ML-DL-Prediction_Deep_Learning'],
-    [t('Brain tumor MRI detection', 'Détection de tumeurs cérébrales (IRM)'), 'ResNet50 · EfficientNet', t('100% tumor recall', 'Rappel tumeur 100 %'), GH + 'ComputerVision'],
     [t('Air-quality big data pipeline', 'Pipeline big data qualité de l’air'), 'Kafka · Spark · HDFS · Grafana', t('Streaming + batch, 5 French cities', 'Streaming + batch, 5 villes françaises'), GH + 'BigData_Project'],
   ],
   web: [
@@ -270,10 +307,10 @@ export const professional = [
 
 // type: words used by the experience filter (work, edu, net, data)
 export const experience = [
-  { type: 'work data', period: t('Jun – Dec 2026', 'juin – déc. 2026'), role: t('AI Research Intern', 'Stagiaire de recherche IA'),
+  { type: 'work data research', period: t('Jun – Dec 2026', 'juin – déc. 2026'), role: t('AI Research Intern · Computer vision & tactics AI', 'Stagiaire de recherche IA · vision par ordinateur & IA tactique'),
     org: t('De Vinci Research Center (DVRC), Paris La Défense', 'De Vinci Research Center (DVRC), Paris La Défense'),
-    text: t('GNN + GRU tactical models on 91 real matches, RF-DETR and YOLO + ByteTrack player tracking, a Coach Lab what-if simulator and a 3-D coach viewer. Supervised by Prof. Ahmed Azough.',
-            'Modèles tactiques GNN + GRU sur 91 vrais matchs, suivi des joueurs RF-DETR et YOLO + ByteTrack, simulateur « et si » Coach Lab et vue 3-D. Encadré par le Prof. Ahmed Azough.') },
+    text: t('Research internship. Built a video-to-board pipeline (RF-DETR detection, YOLO + ByteTrack tracking, learned filling of off-camera players) tested on 49 SoccerNet clips, and GNN + GRU tactical models on 91 real matches feeding a Coach Lab what-if simulator and 3-D viewer. Results presented in research reviews. Supervised by Prof. Ahmed Azough.',
+            'Stage de recherche. Chaîne vidéo → tableau (détection RF-DETR, suivi YOLO + ByteTrack, placement appris des joueurs hors champ) testée sur 49 clips SoccerNet, et modèles tactiques GNN + GRU sur 91 vrais matchs alimentant le simulateur « et si » Coach Lab et une vue 3-D. Résultats présentés en revues de recherche. Encadré par le Prof. Ahmed Azough.') },
   { type: 'work net', period: t('Feb 2022 – Sep 2025', 'févr. 2022 – sept. 2025'), role: t('Senior Technical Lead, .NET & Cloud', 'Tech Lead senior, .NET & Cloud'),
     org: t('Bank of America, Chennai', 'Bank of America, Chennai'),
     text: t('C# and ASP.NET Core for 100K+ users. 40+ REST endpoints with OAuth 2.0, JWT and RBAC. Azure DevOps and Jenkins CI/CD cut the release cycle by 40%. Splunk dashboards cut incident response by 50%. Mentored 5+ engineers.',
@@ -291,8 +328,8 @@ export const experience = [
 ];
 
 export const education = [
-  { type: 'edu data', degree: t('M.Sc. Data Engineering & AI', 'Master Data Engineering & IA'), school: 'ESILV Paris', years: '2025–2026',
-    text: t('Big data, machine learning and applied AI. Thesis: SQL → NoSQL migration with GNNs.', 'Big data, machine learning et IA appliquée. Mémoire : migration SQL → NoSQL par GNN.') },
+  { type: 'edu data research', degree: t('M.Sc. Data Engineering & AI', 'Master Data Engineering & IA'), school: 'ESILV Paris', years: '2025–2026',
+    text: t('Big data, machine learning, computer vision and applied AI. Thesis: SQL → NoSQL migration with GNNs.', 'Big data, machine learning, vision par ordinateur et IA appliquée. Mémoire : migration SQL → NoSQL par GNN.') },
   { type: 'edu', degree: t('MBA, International Business', 'MBA, commerce international'), school: 'Loyola College, Chennai', years: '2017–2019',
     text: t('Part-time, alongside engineering work.', 'À temps partiel, en parallèle du travail d’ingénieur.') },
   { type: 'edu', degree: t('B.Tech, Computer Science', 'B.Tech, informatique'), school: 'Dr. MGR University, Chennai', years: '2006–2010',
@@ -307,6 +344,8 @@ export const timeline = [
 
 export const services = [
   ['server', t('.NET & API development', 'Développement .NET & API'), t('C#, ASP.NET Core, EF Core and SQL Server APIs secured with OAuth 2.0, JWT and RBAC.', 'API C#, ASP.NET Core, EF Core et SQL Server sécurisées par OAuth 2.0, JWT et RBAC.')],
+  ['eye', t('Computer vision', 'Vision par ordinateur'), t('Object detection and tracking (RF-DETR, YOLO, ByteTrack), image classification and video search, served behind tested APIs.', 'Détection et suivi d’objets (RF-DETR, YOLO, ByteTrack), classification d’images et recherche vidéo, exposés via des API testées.')],
+  ['flask', t('Applied AI research', 'Recherche appliquée en IA'), t('From a research question to experiments with held-out data, honest baselines and confidence ranges, then to a working prototype.', 'D’une question de recherche à des expériences sur données de test, avec références honnêtes et intervalles de confiance, puis à un prototype fonctionnel.')],
   ['cpu', t('AI backend', 'Backend IA'), t('FastAPI and PostgreSQL services that put models behind tested, traceable endpoints.', 'Services FastAPI et PostgreSQL qui exposent des modèles via des endpoints testés et traçables.')],
   ['bot', t('LLM & agentic apps', 'Applications LLM & agents'), t('Claude API, LangGraph, MCP and RAG, with cited facts and a human review step.', 'Claude API, LangGraph, MCP et RAG, avec faits cités et validation humaine.')],
   ['db', t('Data engineering', 'Ingénierie des données'), t('SSIS, SSRS, Spark and Kafka pipelines moving millions of records a day.', 'Pipelines SSIS, SSRS, Spark et Kafka traitant des millions d’enregistrements par jour.')],
@@ -317,8 +356,8 @@ export const services = [
 export const about = {
   p1: t('Banking taught me that software has to be traceable, tested and safe. I spent eight years building .NET backends at Bank of America, Cognizant and LTI Mindtree, where a wrong answer reaches real customers.',
         'La banque m’a appris qu’un logiciel doit être traçable, testé et sûr. J’ai passé huit ans à construire des backends .NET chez Bank of America, Cognizant et LTI Mindtree, où une erreur touche de vrais clients.'),
-  p2: t('I bring the same standards to AI. My systems cite their facts, keep a person in the review loop, and report results against honest baselines. I am completing an M.Sc. in Data Engineering & AI at ESILV Paris and a GNN research internship at DVRC.',
-        'J’applique les mêmes exigences à l’IA. Mes systèmes citent leurs sources, gardent une personne dans la boucle de validation et comparent leurs résultats à des références honnêtes. Je termine un Master Data Engineering & IA à l’ESILV Paris et un stage de recherche GNN au DVRC.'),
+  p2: t('I bring the same standards to AI. My systems cite their facts, keep a person in the review loop, and report results against honest baselines. I am completing an M.Sc. in Data Engineering & AI at ESILV Paris and a research internship at DVRC on computer vision and GNNs for football tactics.',
+        'J’applique les mêmes exigences à l’IA. Mes systèmes citent leurs sources, gardent une personne dans la boucle de validation et comparent leurs résultats à des références honnêtes. Je termine un Master Data Engineering & IA à l’ESILV Paris et un stage de recherche au DVRC sur la vision par ordinateur et les GNN appliqués à la tactique du football.'),
   languages: [[t('Tamil', 'Tamoul'), t('Native', 'Langue maternelle')], [t('English', 'Anglais'), 'C1'], [t('French', 'Français'), 'A2']],
   trust: [
     t('Led enterprise .NET delivery in high-pressure banking environments with ownership across APIs, SQL, CI/CD and production support.',
@@ -330,7 +369,7 @@ export const about = {
 
 export const subjects = [
   t('Job opportunity — .NET engineer', 'Offre d’emploi — ingénieur .NET'),
-  t('Job opportunity — AI / data', 'Offre d’emploi — IA / data'),
+  t('Job opportunity — AI / computer vision / data', 'Offre d’emploi — IA / vision / data'),
   t('Internship (stage)', 'Stage'),
   t('Freelance project', 'Projet freelance'),
   t('Other', 'Autre'),

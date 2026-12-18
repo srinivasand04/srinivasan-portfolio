@@ -38,7 +38,11 @@ const P = {
   send: '<path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z"/>',
   at: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
   play: '<path d="M7 5v14l12-7z"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  flask: '<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/>',
+  scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="8" height="8" rx="1"/>',
 };
+const TX = v => typeof v === 'string' ? esc(v) : L(v);
 const I = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
 
 // ---------- product-window illustrations (decorative; facts are repeated in text) ----------
@@ -69,6 +73,21 @@ const windows = {
       <div class="kv"><small>Tactics tournament</small><b>6,048 runs</b></div>
       <div class="kv"><small>Supervisor</small><b>Prof. Ahmed Azough</b></div>
       <span class="fake-btn">Run simulation</span><span class="fake-btn ghost">Open 3-D viewer</span></div></div>`, 'win-hero'),
+  vision: () => win('Video → board · RF-DETR SoccerNet', 'Broadcast clip · frame 412', `<div class="w2">
+    <div class="w-pad"><div class="frame">
+      ${[[12,38,'7','.94'],[30,52,'10','.91'],[47,30,'4','.89'],[63,58,'22','.93'],[78,40,'18','.87'],[40,70,'5','.90']].map(([x, y, id, c], i) => `<span class="bb${i % 2 ? ' b' : ''}" style="left:${x}%;top:${y}%"><em>#${id} ${c}</em></span>`).join('')}
+      <span class="bb ball" style="left:55%;top:47%"></span><small class="frame-tag">Detection + tracking</small></div>
+      <div class="board"><svg viewBox="0 0 300 120"><rect x="2" y="2" width="296" height="116" rx="2"/><line x1="150" y1="2" x2="150" y2="118"/><circle cx="150" cy="60" r="16"/>
+        ${[[40,50],[80,70],[120,35],[175,80],[215,48],[110,95],[60,25]].map(([x, y]) => `<circle class="p" cx="${x}" cy="${y}" r="4.5"/>`).join('')}
+        ${[[160,40],[200,90],[240,60],[130,62],[255,30]].map(([x, y]) => `<circle class="o" cx="${x}" cy="${y}" r="4.5"/>`).join('')}
+        ${[[270,100],[25,100]].map(([x, y]) => `<circle class="g" cx="${x}" cy="${y}" r="4.5"/>`).join('')}<circle class="ball" cx="165" cy="58" r="2.5"/></svg>
+        <small class="w-note">Dashed: off-camera players placed by the learned model</small></div></div>
+    <div class="w-side right"><div class="w-h">Held-out clips <span>49</span></div>
+      <div class="kv"><small>Player coverage</small><b>0.93–0.95</b></div>
+      <div class="kv"><small>Ball tracked</small><b>34–78% of frames</b></div>
+      <div class="kv"><small>Players on board</small><b>16–20</b></div>
+      <div class="kv"><small>Off-camera error</small><b>3.3 m median</b></div>
+      <span class="fake-btn">Send to 3-D board</span></div></div>`),
   tactical: () => win('Dynamic Tactical AI · Evaluation', 'Held-out matches', `<div class="w2">
     <div class="w-pad"><b class="w-big">Model vs baseline</b>${bar('Pass-arrival AUC', 84, 62, '0.84 vs 0.62')}${bar('Real receiver ranked first', 45, 27, '45% vs 27%')}
       <div class="strip"><span>Tactics tournament · Google Research Football</span><b>6,048 runs</b></div></div>
@@ -156,7 +175,7 @@ const heroSec = `<section class="hero" id="home"><div class="wrap hero-grid">
     <h1>${esc(C.site.name)} <span class="h1-role">— ${L(C.hero.h1)}</span></h1>
     <p class="lead">${L(C.hero.lead)}</p>
     <dl class="facts">${C.hero.facts.map(([k, v, acc]) => `<div><dt>${L(k)}</dt><dd${acc ? ' class="acc"' : ''}>${acc ? '<i class="dot"></i>' : ''}${L(v)}</dd></div>`).join('')}</dl>
-    <div class="cta"><a class="btn btn-primary" href="#projects">${L(t('View AI projects', 'Voir les projets IA'))}</a><a class="btn btn-ghost" href="#cv">${I('download')}${L(t('Download CV', 'Télécharger le CV'))}</a><a class="btn btn-text" href="#contact">${L(t('Contact', 'Contact'))}</a></div>
+    <div class="cta"><a class="btn btn-primary" href="#vision">${L(t('See vision & AI work', 'Voir vision & IA'))}</a><a class="btn btn-ghost" href="#cv">${I('download')}${L(t('Download CV', 'Télécharger le CV'))}</a><a class="btn btn-text" href="#contact">${L(t('Contact', 'Contact'))}</a></div>
   </div>
   <div class="hero-vis">${windows.hero()}</div></div>
   <div class="foundation"><div class="wrap">
@@ -170,7 +189,7 @@ const filterBar = (id, items, label) => `<div class="tabs" role="group" id="${id
 const project = (p, i) => `<article class="proj${i % 2 ? ' flip' : ''}" data-cat="${p.cat}" id="p-${p.id}">
   <div class="proj-txt">
     <div class="badges"><span class="badge st-${p.status[0]}">${L(p.status[1])}</span>${p.tags.map(g => `<span class="badge">${L(g)}</span>`).join('')}</div>
-    <h3>${esc(p.title)}</h3><p class="sub">${L(p.sub)}</p>${p.note && p.links.length ? `<p class="note">${L(p.note)}</p>` : ''}
+    <h3>${TX(p.title)}</h3><p class="sub">${L(p.sub)}</p>${p.note && p.links.length ? `<p class="note">${L(p.note)}</p>` : ''}
     <dl class="pdl">
       <div><dt>${L(t('Problem', 'Problème'))}</dt><dd>${L(p.problem)}</dd></div>
       <div><dt>${L(t('Approach', 'Approche'))}</dt><dd>${L(p.approach)}</dd></div>
@@ -188,6 +207,16 @@ const projectsSec = `<section class="sec" id="projects"><div class="wrap">
   ${filterBar('projFilter', [['all', t('All', 'Tous')], ['ai', t('AI & ML', 'IA & ML')], ['web', t('Software & Web', 'Logiciel & Web')], ['enterprise', t('Enterprise', 'Entreprise')]], 'Filter projects')}
   <p class="filter-empty" hidden>${L(t('No featured projects in this category: see the sections below.', 'Aucun projet phare dans cette catégorie : voir les sections ci-dessous.'))}</p>
   <div class="proj-list" data-filter-scope>${C.projects.map(project).join('')}</div>
+</div></section>`;
+
+const visionSec = `<section class="sec sec-vision" id="vision"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">${L(t('Now building', 'En cours'))}</p><h2>${L(t('Computer vision', 'Vision par ordinateur'))}</h2>
+    <p class="sec-lead">${L(C.vision.lead)}</p></div>
+    <span class="count">${1 + C.vision.cards.length} ${L(t('projects', 'projets'))}</span></div>
+  <div class="vis-feature">${project(C.vision.feature, 0)}</div>
+  <ul class="vcards">${C.vision.cards.map(c => `<li class="vcard">${I('scan', 'i svc-i')}<span class="badge">${L(c.tag)}</span>
+    <h3>${TX(c.title)}</h3><p>${L(c.text)}</p><ul class="chips">${c.stack.map(s => `<li class="chip">${esc(s)}</li>`).join('')}</ul>
+    <div class="vcard-f"><b>${L(c.result)}</b>${c.link[0].startsWith('#') ? `<a href="${c.link[0]}">${L(c.link[1])} →</a>` : `<a href="${c.link[0]}" target="_blank" rel="noopener">${I('github')}${L(c.link[1])}</a>`}</div></li>`).join('')}</ul>
 </div></section>`;
 
 const rowTable = (rows, cat, cap) => `<table class="idx"><caption>${L(cap)}</caption><thead><tr><th scope="col">${L(t('Project', 'Projet'))}</th><th scope="col">${L(t('Stack', 'Stack'))}</th><th scope="col">${L(t('Result', 'Résultat'))}</th><th scope="col"><span class="sr">Link</span></th></tr></thead><tbody>
@@ -211,13 +240,13 @@ const profSec = `<section class="sec" id="professional"><div class="wrap">
 
 const Y0 = 2014, Y1 = 2027, pct = y => ((y - Y0) / (Y1 - Y0) * 100).toFixed(2);
 const expSec = `<section class="sec sec-alt" id="experience"><div class="wrap">
-  <div class="sec-head"><div><h2>${L(t('Experience', 'Expérience'))}</h2><p class="sec-lead">${L(t('Enterprise engineering across banking, IT services and construction, now specialising in data and AI.', 'Ingénierie en entreprise dans la banque, les services IT et la construction, désormais spécialisée en données et IA.'))}</p></div></div>
-  ${filterBar('expFilter', [['all', t('All', 'Tout')], ['work', t('Work', 'Emploi')], ['edu', t('Education', 'Formation')], ['net', t('.NET / Backend', '.NET / Backend')], ['data', t('Data / AI', 'Data / IA')]], 'Filter experience')}
+  <div class="sec-head"><div><h2>${L(t('Experience', 'Expérience'))}</h2><p class="sec-lead">${L(t('Enterprise engineering across banking, IT services and construction, now specialising in AI and computer vision research.', 'Ingénierie en entreprise dans la banque, les services IT et la construction, désormais spécialisée en IA et en recherche en vision par ordinateur.'))}</p></div></div>
+  ${filterBar('expFilter', [['all', t('All', 'Tout')], ['work', t('Work', 'Emploi')], ['edu', t('Education', 'Formation')], ['net', t('.NET / Backend', '.NET / Backend')], ['data', t('Data / AI', 'Data / IA')], ['research', t('Research', 'Recherche')]], 'Filter experience')}
   <div class="tl" aria-hidden="true"><div class="tl-bars">${C.timeline.map(([n, a, b], i) => `<span class="tl-seg${i === C.timeline.length - 1 ? ' now' : ''}" style="left:${pct(a)}%;width:${(pct(b) - pct(a)).toFixed(2)}%"><em>${esc(n)}</em></span>`).join('')}</div>
     <div class="tl-axis">${[2014, 2016, 2018, 2020, 2022, 2024, 2026].map(y => `<span style="left:${pct(y)}%">${y}</span>`).join('')}</div></div>
   <div data-exp-scope>
   ${C.experience.map(e => `<div class="xrow" data-type="${e.type}"><span class="x-when">${L(e.period)}</span><div class="x-who"><b>${L(e.role)}</b><small>${L(e.org)}</small></div><p>${L(e.text)}</p></div>`).join('')}
-  <h3 class="edu-h" data-type="edu data">${L(t('Education', 'Formation'))}</h3>
+  <h3 class="edu-h" data-type="edu data research">${L(t('Education', 'Formation'))}</h3>
   <div class="edu">${C.education.map(e => `<div class="edu-c" data-type="${e.type}"><b>${L(e.degree)}</b><small>${esc(e.school)} · ${e.years}</small><p>${L(e.text)}</p></div>`).join('')}</div>
   </div>
 </div></section>`;
@@ -273,6 +302,7 @@ const html = `${head}
 ${header}
 <main id="main">
 ${heroSec}
+${visionSec}
 ${projectsSec}
 ${moreSec}
 ${profSec}
